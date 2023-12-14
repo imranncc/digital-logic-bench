@@ -1,0 +1,25 @@
+name: RTL and Python checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+      - name: RTL component tests
+        run: sh tests/run.sh
+      - name: Feed model check
+        run: python3 examples/feed.py
+      - name: Replay model check
+        run: python3 examples/replay.py
